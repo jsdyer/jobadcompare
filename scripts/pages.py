@@ -101,6 +101,28 @@ def main_page(template, data, config):
     return template
 
 
+def profile_metadata(home, target, title, description, name):
+    """Describe a published statistical page and its visible navigation."""
+    directory = home + 'occupations/'
+    trail = [('CoolCode', 'https://coolcode.ca/'), ('Job Ad Compare', home),
+             ('Occupations', directory)]
+    if name:
+        trail.append((name, target))
+    page = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage' if name else 'CollectionPage',
+        'name': title, 'description': description, 'url': target,
+        'inLanguage': 'en-CA', 'isAccessibleForFree': True,
+        'isBasedOn': {'@id': home + '#dataset'},
+        'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': label, 'item': url}
+            for i, (label, url) in enumerate(trail, 1)]},
+    }
+    encoded = json.dumps(page, ensure_ascii=False).replace('<', r'\u003c')
+    return (f'<meta property="og:type" content="website"><meta property="og:url" content="{escape(target)}">'
+            f'<script type="application/ld+json">{encoded}</script>')
+
+
 def profiles(stage, data, tool, config, live):
     root=tool['url']
     domain='https://coolcode.ca' if live else ''
@@ -117,6 +139,9 @@ def profiles(stage, data, tool, config, live):
         prefix='../../' if code else '../'
         target=domain+root+path
         canonical=f'<link rel="canonical" href="{target}">' if live else ''
+        if live:
+            canonical += profile_metadata(domain+root, target, title, description,
+                                          data['names'].get(code))
         crumbs=f'<a href="{prefix}">Job Ad Compare</a>' + (' / <a href="../">Occupations</a>' if code else '')
         markup=f'''<!doctype html>
 <html lang="en-CA"><head>

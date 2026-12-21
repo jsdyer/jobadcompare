@@ -106,6 +106,17 @@ class SourceTest(unittest.TestCase):
             expected.add('https://coolcode.ca/jobadcompare/')
             self.assertEqual(set(paths), expected)
             self.assertEqual(len(paths), len(expected))
+            for path in (out / 'occupations').rglob('index.html'):
+                markup = path.read_text()
+                page = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S)[1])
+                is_index = path.parent.name == 'occupations'
+                self.assertEqual(page['@type'], 'CollectionPage' if is_index else 'WebPage')
+                self.assertEqual(page['isBasedOn']['@id'], dataset['@id'])
+                trail = page['breadcrumb']['itemListElement']
+                self.assertEqual(len(trail), 3 if is_index else 4)
+                self.assertEqual(trail[-1]['item'], page['url'])
+                self.assertIn(page['url'], expected)
+                self.assertIn(f'rel="canonical" href="{page["url"]}"', markup)
             example = (out / 'occupations/63200/index.html').read_text()
             self.assertIn('https://coolcode.ca/jobadcompare/occupations/63200/', example)
             self.assertIn('tool-finder.js', example)
