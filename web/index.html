@@ -1,40 +1,166 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="press">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <meta name="theme-color" content="#183999">
+  <meta name="referrer" content="no-referrer">
+  <title>Compare Canadian job ad pay ranges and shifts by occupation · CoolCode</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header>
+  <nav class="wrap"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./occupations/">Browse occupations</a><a href="#sources">Source files</a></nav>
+  <div class="mast wrap">
+    <div>
+      <p class="eyebrow" data-coolcode-data-date>Canadian job listings &nbsp; / &nbsp; <!-- DATES --></p>
+      <h1>{{TITLE}}</h1>
+      <p class="stand">{{DESCRIPTION}}</p>
+      {{COMMITMENTS}}
+    </div>
+    <svg class="art" aria-hidden="true" viewBox="0 0 420 225" fill="none">
+      <defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.4" fill="#87bfff"/></pattern></defs>
+      <ellipse cx="200" cy="117" rx="190" ry="88" fill="url(#dots)"/>
+      <g stroke="#0c2144" stroke-width="3" stroke-linejoin="round">
+        <g transform="rotate(-10 144 119)">
+          <rect x="63" y="38" width="161" height="160" rx="3" fill="#0c2144"/>
+          <rect x="57" y="31" width="161" height="160" rx="3" fill="#fff9ec"/>
+          <path d="M73 46h125v31H73z" fill="#fb754e"/>
+          <path d="M80 60h44m7 0h52" stroke-width="9"/>
+          <path d="M75 91h123m-123 9h98M75 115h51m-51 10h50m-50 10h51m-51 10h40m-40 12h51m-51 10h45m16-54h62v60h-62z"/>
+          <path d="M44 38 115 22l-3 18-65 14z" fill="#96edd0"/>
+        </g>
+        <g transform="rotate(8 263 104)">
+          <rect x="194" y="32" width="147" height="160" rx="4" fill="#0c2144"/>
+          <rect x="187" y="24" width="147" height="160" rx="4" fill="#ffd453"/>
+          <path d="M202 46h99" stroke-width="11"/><path d="M202 63h115m-115 8h66M202 148h111m-111 10h88"/>
+          <path d="M202 88h16v16h-16zm0 32h16v16h-16z" fill="#fff9ec"/>
+          <path d="m204 91 7 9 13-17m-20 39 7 9 13-17" stroke="#0d5949" stroke-width="5"/>
+          <path d="M231 94h79m-79 32h62" stroke-width="6"/>
+        </g>
+        <g transform="rotate(-15 298 127)">
+          <path d="m323 163 31 53c7 11 26-1 18-12l-35-49" fill="#f97552" stroke-width="5"/>
+          <circle cx="303" cy="121" r="56" fill="#12294c"/>
+          <circle cx="303" cy="121" r="46" fill="#94efd4"/>
+          <path d="M320 107c-3-9-30-12-31 0-2 17 32 9 30 25-1 15-27 13-33 3m17-49v69" stroke-width="7"/>
+          <path d="M266 119q1-22 20-31" stroke="#fff" stroke-width="5"/>
+        </g>
+      </g>
+      <path d="m351 51 22-27m-10 36 32-13m-25 26h33" stroke="#fcdd58" stroke-width="5"/>
+    </svg>
+  </div>
+</header>
+<main class="wrap" id="main" data-no-coolcode-discovery>
+  <div class="examples"><span>Try a listing</span>
+    <button type="button" data-example="cook" disabled>Line cook</button>
+    <button type="button" data-example="driver" disabled>Truck driver</button>
+    <button type="button" data-example="software" disabled>Software developer</button>
+    <button type="button" id="clear" disabled>Clear</button>
+  </div>
+  <p id="state" role="status">Opening <!-- COUNT --> direct Job Bank records…</p>
+  <a class="jump" id="jump" href="#reading" hidden>See results ↓</a>
+  <noscript>Enable JavaScript to compare an ad, or <a href="./occupations/">browse the occupation tables</a>.</noscript>
+  <div id="compare" class="desk" data-defaults="<!-- DEFAULTS -->">
+    <form autocomplete="off" id="form">
+      <fieldset id="fields" disabled>
+        <legend>Your job ad</legend>
+        <details id="clip">
+          <summary>Paste a listing</summary>
+          <p>Use an English title, pay details and shifts. Leave out personal details. Your text stays in this tab and is erased after extraction.</p>
+          <label class="label" for="ad">Ad text</label>
+          <textarea id="ad" rows="5" maxlength="20000" spellcheck="false" placeholder="Line cook · $22 to $25 hourly. Full time with evenings and weekends."></textarea>
+          <button id="read" type="button">Find details to review ↓</button>
+          <button id="clear-ad" type="button">Erase text</button>
+        </details>
+        <p id="verify" role="status" hidden></p>
+        <div id="suggestions"></div>
+        <label for="search">Job title or NOC code</label>
+        <input type="search" id="search" maxlength="90" placeholder="Search <!-- GROUPS --> occupations" spellcheck="false">
+        <label class="minor" for="noc" id="count">Occupation</label>
+        <select id="noc" required></select>
+        <div class="regionline"><label for="region">Region A</label><button type="button" id="swap">Swap regions ⇅</button></div>
+        <select id="region"></select>
+        <label for="other">Region B</label><select id="other"></select>
+        <div class="pair">
+          <div><label for="unit">Pay period</label><select id="unit" required></select></div>
+          <div><label for="month">Posted</label><select id="month"></select></div>
+        </div>
+        <div class="pair">
+          <div><label for="low">Low · CAD</label><input type="number" id="low" step=".01" min=".01" max="10000000" inputmode="decimal" placeholder="Optional"></div>
+          <div><label for="high">High · CAD</label><input type="number" id="high" step=".01" min=".01" max="10000000" inputmode="decimal" placeholder="Optional"></div>
+        </div>
+        <p class="minor">For a single rate, fill only the low amount. Check both amounts if you change the period.</p>
+        <label for="work">Employment type</label><select id="work"></select>
+        <label for="shift">Focus on a shift</label><select id="shift"></select>
+        <p class="minor">Choosing a shift includes only ads that flagged it.</p>
+        <button id="run" type="submit" class="button">Compare these ads →</button>
+        <p class="minor" id="changed" role="status"></p>
+      </fieldset>
+    </form>
+    <section id="reading" aria-label="Comparison results" tabindex="-1">
+      <div id="default"><h2>How many cook ads flagged weekends?</h2><p><!-- FINDING --></p><a href="./occupations/63200/">Browse cook ads by province →</a></div>
+      <div id="results" hidden>
+        <a class="jump" href="#compare">↑ Edit comparison</a>
+        <p class="eyebrow" id="context"></p>
+        <h2 id="title"></h2>
+        <p id="scope"></p>
+        <p id="finding" class="callout" aria-live="polite"></p>
+        <div id="samples"></div>
+        <div id="offers" class="panel" hidden>
+          <h3>Where your ad fits</h3><p id="match-text"></p><div id="overlaps"></div>
+        </div>
+        <div class="panel">
+          <h3>What shifts did they mark?</h3>
+          <p>Each bar counts ads marked “Yes” for that condition. An ad can mention several shifts. Silence leaves the schedule unknown.</p>
+          <div id="shifts"></div>
+          <button type="button" id="more" aria-expanded="false">See all shifts</button>
+        </div>
+        <aside class="ask">
+          <h3>Before you apply</h3>
+          <p id="ask"></p>
+          <p id="limits"></p>
+        </aside>
+        <details id="audit"><summary>Show the sample and exclusions</summary><div id="counts"></div><p id="audit-fields"></p><a href="#sources">Get the original files</a></details>
+        <div class="tools"><a id="share" href="./">Link to filters only</a><button id="copy" type="button">Copy link</button><button id="export" type="button">Save CSV</button><button id="print" type="button">Print</button></div>
+        <p class="minor" id="copied">The link and CSV leave out your text and dollar amounts.</p>
+        <div class="next"><h3>Check the wider picture</h3>
+          <a id="profile" data-min="<!-- MIN -->" href="./occupations/">See the occupation profile</a>
+          <a id="wages" href="https://coolcode.ca/wagewindow/">Compare wage estimates for these places →</a>
+          <a href="https://coolcode.ca/vacancywindow/">Compare job vacancies across regions →</a>
+          <a href="https://coolcode.ca/skilloverlap/">Find jobs with similar skills →</a>
+          <a id="federal" href="https://coolcode.ca/federalcompetitions/">Explore federal competitions →</a>
+          <a href="https://coolcode.ca/movebench/#takehome">Compare BC and Nova Scotia take-home pay →</a>
+          <p class="minor">Wage Window uses a separate source. Its link carries only the public occupation and place codes.</p>
+        </div>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
     </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  </div>
+  <section class="below" id="sources"><h2>How to read the numbers</h2>
+    <div>
+      <h3>What counts as one ad?</h3>
+      <p>One direct Job Bank posting at one location, counted once even if it lists multiple vacancies. A repost or another location can appear again. We use the first posting month and include all direct postings with the chosen five-digit NOC 2021 occupation, location, employment type and pay period. The optional shift filter keeps only positive flags. NOC stands for National Occupational Classification.</p>
+      <p>These are posted offers. The people who took the jobs may have earned different amounts. Neither jobs filled nor unique employers can be counted from this sample.</p>
+      <h3>Why two medians?</h3>
+      <p>We sort the advertised minimums and maximums separately. Each median is its middle value, or the average of the middle two. A fixed rate contributes the same amount to both. No one offer has to match both medians. We compare advertised amounts in Canadian dollars without annualizing, adjusting for inflation or adding tips and commissions.</p>
+      <p>We withhold summaries below five observations. This is an editorial threshold. Treat samples below 20 with particular care. Canada and its provinces include their subregions, so do not add overlapping groups.</p>
+    </div>
+    <div>
+      <h3>Check a record</h3>
+      <p><a href="<!-- CATALOGUE -->">Job Postings Advertised on Canada’s National Job Bank Website</a> · <!-- PUBLISHER --> · <!-- DATES -->.</p>
+      <ul><!-- FILES --></ul>
+      <p>In the tab-separated English files, use External Indicator 0, NOC21 Code, First Posting Date, Province/Territory, Economic Region, Employment Type and Salary Per. Compare Salary Minimum and Maximum, Employment Term flags and Salary Condition fields. “NA” means unavailable.</p>
+      <p><!-- COUNT --> direct records across <!-- GROUPS --> occupations. We excluded <!-- EXCLUDED --> third-party records because they lack comparable shift fields. We kept <!-- UNKNOWN --> missing or inconsistent regional labels in province and national totals only.</p>
+      <p id="dataset"><a href="./edition.json" download>Download the comparison data (JSON)</a> · Prepared <!-- PREPARED --> · <a href="<!-- LICENSE -->">Open Government Licence – Canada</a>.</p>
+      <p>Contains information licensed under the Open Government Licence – Canada. This independent tool combines and summarizes the source files.</p>
+    </div>
+  </section>
+  <!-- common-use-links -->
+</main>
+<footer class="wrap">By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source and data format</a> · {{ISSUE_LINK}} · <a href="https://coolcode.ca/">CoolCode.ca</a></footer>
 </body>
 </html>

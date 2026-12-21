@@ -1,0 +1,232 @@
+{
+  "editions": [
+    {
+      "month": "2026-08",
+      "url": "https://open.canada.ca/data/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072/resource/07546deb-70f5-4638-b34b-7c4321264972/download/job-bank-open-data-all-job-postings-en-aug2026.csv",
+      "revised": "2026-09-08",
+      "sha256": "f2ad4cfa3eb5fd9fb9b1aaf846f8dfdb4f83f4fca221db4b819702053242a75f"
+    },
+    {
+      "month": "2026-09",
+      "url": "https://open.canada.ca/data/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072/resource/03523cbf-a005-40ee-81ad-aca5bb74cf03/download/job-bank-open-data-all-job-postings-en-sept2026.csv",
+      "revised": "2026-10-02",
+      "sha256": "0952ffeea10eb20e9b794c1e695140cfb93529e58a88b0382d9d7b88f5eb548c"
+    },
+    {
+      "month": "2026-10",
+      "url": "https://open.canada.ca/data/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072/resource/271cca4e-ddd6-44b1-a6a1-c105f6a2afa2/download/job-bank-open-data-all-job-postings-en-oct2026.csv",
+      "revised": "2026-11-04",
+      "sha256": "07751bcfd66148a419f96d354a2c595d2b7898d893c1b2604adfd47b0b42244f"
+    },
+    {
+      "month": "2026-11",
+      "url": "https://open.canada.ca/data/dataset/ea639e28-c0fc-48bf-b5dd-b8899bd43072/resource/3d8b5b95-44cd-4f5f-8018-b3e2da4beb2a/download/job-bank-open-data-all-job-postings-en-nov2026.csv",
+      "revised": "2026-12-02",
+      "sha256": "2eec6cd90bba9469e9c0238b791d0fed60504964df794b3d7490c86ab69ee18a"
+    }
+  ],
+  "provinces": {
+    "Alberta": {
+      "code": "AB",
+      "wage": "ER48",
+      "regions": {
+        "Athabasca–Grande Prairie–Peace River Region": "ER4870",
+        "Banff–Jasper–Rocky Mountain House Region": "ER4840",
+        "Calgary Region": "ER4830",
+        "Camrose–Drumheller Region": "ER4820",
+        "Edmonton Region": "ER4860",
+        "Lethbridge–Medicine Hat Region": "ER4810",
+        "Red Deer Region": "ER4850",
+        "Wood Buffalo–Cold Lake Region": "ER4880"
+      }
+    },
+    "British Columbia": {
+      "code": "BC",
+      "wage": "ER59",
+      "regions": {
+        "Cariboo Region": "ER5950",
+        "Kootenay Region": "ER5940",
+        "Lower Mainland–Southwest Region": "ER5920",
+        "Nechako Region": "ER5970",
+        "North Coast Region": "ER5960",
+        "Northeast Region": "ER5980",
+        "Thompson–Okanagan Region": "ER5930",
+        "Vancouver Island and Coast Region": "ER5910"
+      }
+    },
+    "Manitoba": {
+      "code": "MB",
+      "wage": "ER46",
+      "regions": {
+        "Interlake Region": "ER4660",
+        "North Central Region": "ER4640",
+        "North Region": "ER4680",
+        "Parklands Region": "ER4670",
+        "South Central Region": "ER4620",
+        "Southeast Region": "ER4610",
+        "Southwest Region": "ER4630",
+        "Winnipeg Region": "ER4650"
+      }
+    },
+    "New Brunswick": {
+      "code": "NB",
+      "wage": "ER13",
+      "regions": {
+        "Campbellton–Miramichi Region": "ER1310",
+        "Edmundston–Woodstock Region": "ER1350",
+        "Fredericton–Oromocto": "ER1340",
+        "Moncton–Richibucto Region": "ER1320",
+        "Saint John–St. Stephen Region": "ER1330"
+      }
+    },
+    "Newfoundland and Labrador": {
+      "code": "NL",
+      "wage": "ER10",
+      "regions": {
+        "Avalon Peninsula Region": "ER1010",
+        "Notre Dame-Central-Bonavista Bay Region": "ER1040",
+        "South Coast–Burin Peninsula Region": "ER1020",
+        "West Coast–Northern Peninsula–Labrador Region": "ER1030"
+      }
+    },
+    "Northwest Territories": {
+      "code": "NT",
+      "wage": "ER6110",
+      "regions": {
+        "Northwest Territories": "ER6110"
+      }
+    },
+    "Nova Scotia": {
+      "code": "NS",
+      "wage": "ER12",
+      "regions": {
+        "Annapolis Valley Region": "ER1230",
+        "Cape Breton Region": "ER1210",
+        "Halifax Region": "ER1250",
+        "North Shore Region": "ER1220",
+        "Southern Region": "ER1240"
+      }
+    },
+    "Nunavut": {
+      "code": "NU",
+      "wage": "ER6210",
+      "regions": {
+        "Nunavut": "ER6210"
+      }
+    },
+    "Ontario": {
+      "code": "ON",
+      "wage": "ER35",
+      "regions": {
+        "Fredericton–Oromocto": null,
+        "Hamilton–Niagara Peninsula Region": "ER3550",
+        "Kingston–Pembroke Region": "ER3515",
+        "Kitchener–Waterloo–Barrie Region": "ER3540",
+        "London Region": "ER3560",
+        "Muskoka–Kawarthas Region": "ER3520",
+        "Northeast Region": "ER3590",
+        "Northwest Region": "ER3595",
+        "Ottawa Region": "ER3510",
+        "Stratford–Bruce Peninsula Region": "ER3580",
+        "Toronto Region": "ER3530",
+        "Windsor-Sarnia Region": "ER3570"
+      }
+    },
+    "Prince Edward Island": {
+      "code": "PE",
+      "wage": "ER1110",
+      "regions": {
+        "Prince Edward Island": "ER1110"
+      }
+    },
+    "Québec": {
+      "code": "QC",
+      "wage": "ER24",
+      "regions": {
+        "Abitibi-Témiscamingue Region": "ER2465",
+        "Bas-Saint-Laurent Region": "ER2415",
+        "Capitale-Nationale Region": "ER2420",
+        "Centre-du-Québec Region": "ER2433",
+        "Chaudière-Appalaches Region": "ER2425",
+        "Côte-Nord Region": "ER2480",
+        "Estrie Region": "ER2430",
+        "Gaspésie–Îles-de-la-Madeleine Region": "ER2410",
+        "Lanaudière Region": "ER2450",
+        "Laurentides Region": "ER2455",
+        "Laval Region": "ER2445",
+        "Mauricie Region": "ER2470",
+        "Montréal Region": "ER2440",
+        "Montérégie Region": "ER2435",
+        "Nord-du-Québec Region": "ER2490",
+        "Outaouais Region": "ER2460",
+        "Saguenay–Lac-Saint-Jean Region": "ER2475"
+      }
+    },
+    "Saskatchewan": {
+      "code": "SK",
+      "wage": "ER47",
+      "regions": {
+        "Northern Region": "ER4760",
+        "Prince Albert Region": "ER4750",
+        "Regina–Moose Mountain Region": "ER4710",
+        "Saskatoon–Biggar Region": "ER4730",
+        "Swift Current–Moose Jaw Region": "ER4720",
+        "Yorkton–Melville Region": "ER4740"
+      }
+    },
+    "Yukon": {
+      "code": "YT",
+      "wage": "ER6010",
+      "regions": {
+        "Yukon Territory": "ER6010"
+      }
+    }
+  },
+  "profilesMinimum": 100,
+  "example": {
+    "noc": "63200",
+    "region": "ER1250",
+    "other": "ER5920",
+    "unit": "Hour",
+    "low": 22,
+    "high": 25
+  },
+  "aliases": {
+    "21232": [
+      "programmer",
+      "software developer",
+      "full stack developer"
+    ],
+    "13110": [
+      "admin assistant",
+      "administrative assistant"
+    ],
+    "63200": [
+      "line cook",
+      "prep cook",
+      "cook"
+    ],
+    "73300": [
+      "truck driver",
+      "long haul driver"
+    ],
+    "22221": [
+      "IT support",
+      "help desk technician"
+    ],
+    "31301": [
+      "registered nurse",
+      "RN"
+    ],
+    "21234": [
+      "web developer"
+    ],
+    "65201": [
+      "barista",
+      "kitchen helper"
+    ],
+    "62200": [
+      "chef"
+    ]
+  }
+}

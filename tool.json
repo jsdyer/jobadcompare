@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "jobadcompare",
+  "title": "Job Ad Compare",
+  "description": "Compare the pay and shifts in a job ad with Canadian Job Bank postings for the same occupation and pay period in two regions.",
+  "category": "money",
+  "tags": [
+    "Canada",
+    "job ads",
+    "Job Bank",
+    "NOC",
+    "salaries",
+    "hourly wages",
+    "shift work",
+    "weekends",
+    "job postings",
+    "work schedules",
+    "benefits"
+  ],
+  "icon": "wallet",
+  "url": "/jobadcompare/",
+  "source": "https://github.com/jsdyer/jobadcompare",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "August to November 2026 direct Job Bank postings from Employment and Social Development Canada. Pasted ads stay in this tab."
   }
 }
